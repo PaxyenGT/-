@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация и вход</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <!-- Форма регистрации -->
+    <div id="registerForm" class="form-container">
+        <h2>Регистрация</h2>
+        <form id="registerFormElement">
+            <div class="form-group">
+                <label for="regLogin">Логин (латиница, цифры, _ и -)</label>
+                <input type="text" id="regLogin" name="login" placeholder="Введите логин" required>
+                <div class="error-message" id="regLoginError"></div>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Пароль (не менее 6 символов)</label>
+                <input type="password" id="regPassword" name="password" placeholder="Введите пароль" required>
+                <div class="error-message" id="regPasswordError"></div>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="saveDataCheckbox">
+                <label for="saveDataCheckbox">Сохранить данные (запомнить меня)</label>
+            </div>
+            <button type="submit">Зарегистрироваться</button>
+            <div class="switch-link">
+                Уже есть аккаунт? <a id="switchToLoginLink">Войти</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Форма входа -->
+    <div id="loginForm" class="form-container" style="display: none;">
+        <h2>Вход</h2>
+        <form id="loginFormElement">
+            <div class="form-group">
+                <label for="loginLogin">Логин</label>
+                <input type="text" id="loginLogin" name="login" placeholder="Введите логин" required>
+                <div class="error-message" id="loginLoginError"></div>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Пароль</label>
+                <input type="password" id="loginPassword" name="password" placeholder="Введите пароль" required>
+                <div class="error-message" id="loginPasswordError"></div>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="autoAuthCheckbox">
+                <label for="autoAuthCheckbox">Автоматически авторизоваться при последующем входе</label>
+            </div>
+            <button type="submit">Войти</button>
+            <div class="switch-link">
+                Нет аккаунта? <a id="switchToRegisterLink">Зарегистрироваться</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Страница сообщений (доступна только авторизованным) -->
+    <div id="messagesPage" class="messages-container" style="display: none;">
+        <h2>Сообщения</h2>
+        <div class="welcome-message" id="welcomeMessage"></div>
+        <div class="messages-list">
+            <h3>Лента сообщений</h3>
+            <div id="messagesList">
+                <div class="message-item">
+                    <p>Добро пожаловать в систему!</p>
+                    <div class="message-date">Сегодня</div>
+                </div>
+                <div class="message-item">
+                    <p>Это пример сообщения. Здесь может быть ваш контент.</p>
+                    <div class="message-date">Только что</div>
+                </div>
+                <div class="message-item">
+                    <p>Чтобы выйти, нажмите кнопку ниже.</p>
+                    <div class="message-date">Сейчас</div>
+                </div>
+            </div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Выйти</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
